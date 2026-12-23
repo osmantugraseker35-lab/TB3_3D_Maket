@@ -57,25 +57,25 @@ Parçalar STL içinde baskı yönünde durur, döndürmeyin.
 - Pervane, iniş takımları ve küçük pimlerde de brim kullanın.
 - Kuyruk firar kenarı üstünde basılır, böylece çatalların katmanları bacak boyunca uzanır ve kolay kırılmaz.
 - En ince ayrıntılar (çizgiler, kanat firar kenarı) 0,4 ile 0,6 mm arasındadır; ince duvar algılama açık olsun.
-- Geçme yuvalarının çevresinde en ince cidar yaklaşık 0,6 mm; yalnız yuva ağzındaki pah kenarında yerel olarak 0,4 mm'ye iner. Oyuk numaranın olduğu yerde kuyruk 0,9 mm kalır.
+- Geçme yuvalarının çevresinde en ince cidar yaklaşık 0,6 mm; yalnız burun sondası yuvasının ağzında yerel olarak 0,5 mm'ye, pahlı yuva ağızlarının kenarında 0,4 mm'ye iner. Oyuk numaranın olduğu yerde kuyruk 0,9 mm kalır.
 - Kirişler gövde üstüyle birlikte yatık basılır.
 
 ## Geçmeler
 
 Bütün geçmeler her yanda 0,13 mm boşlukla çizildi. Sıkı gelirse pimi hafifçe zımparalayın, küçük parçaları bir damla yapıştırıcıyla sabitleyin.
 
-- Sol kanatta bir geniş bir dar pim, sağ kanatta iki eşit pim vardır. Kanatlar ters tarafa takılmaz.
+- Sol kanatta önde geniş, arkada dar pim; sağ kanatta iki eşit pim vardır. Bir kanat baş aşağı ya da ön-arka ters çevrilip karşı tarafa takılamaz. Kanatları pimlerine yapıştırın.
 - Kamalar ve pervane mili köşesi kırık kare kesitlidir.
 - Kuyruk dillerinin ön alt köşesi pahlıdır; dillerin kirişin altından çıkan ucu karın yüzgeci gibi görünür.
 
 ## Montaj
 
 1. Gövde altının üst yüzündeki yuvalara iki kamayı takın, gövde üstünü kapatıp yapıştırın.
-2. Burun sondasını burun ucuna takın, kanatlı çıkıntısı üste gelsin.
+2. Burun sondasını burun ucuna takın; yuvaya ters de girer, kanatlı çıkıntısı üste gelecek şekilde yapıştırın.
 3. Pervane milini motorun arkasına takın, pervaneyi mile geçirin.
 4. Kuyruğu kirişlerin üstünden dikey indirin, siyah kenarlar öne bakar.
-5. Kanatları katlanma yüzündeki pimlere yandan itin.
-6. Burun takımını gövde altına, ana takımları kanat köklerinin altına takıp yapıştırın.
+5. Kanatları katlanma yüzündeki pimlere yandan itip yapıştırın; yuvarlak hücum kenarı öne bakar.
+6. Burun takımını gövde altına, ana takımları kanat köklerinin altına takıp yapıştırın. Takımlar tek yönde oturur: burun takımında far öne, makas arkaya; ana takımlarda uzun payanda öne bakar. İki ana takım aynıdır.
 7. Uçağı tabana indirin, üç tekerlek yuvalarına otursun. Yerinden oynamasın isterseniz tekerleklere birer damla yapıştırıcı koyun.
 
 Uçağın ağırlığını üç takım bacağı taşır. Ana dikmelerin en ince yeri 1,5 mm, payanda ve makasların 0,85 mm, takım pimleri 1,5 mm kalınlığındadır; sökerken payandalara dikkat edin. İki gövde parçası dolu basıldığında ağırlık merkezi ana tekerleklerin yaklaşık 5 mm önündedir (burun tekerine yükün %12'si biner, maket yaklaşık 15 derece arkaya yatırılmadan devrilmez; bu hesaptır, basılıp denenmedi).
