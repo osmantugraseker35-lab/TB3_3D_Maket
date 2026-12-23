@@ -89,7 +89,22 @@ sc.render.image_settings.color_mode = 'RGB'
 camo = bpy.data.objects.new("Kamera", bpy.data.cameras.new("Kamera")); sc.collection.objects.link(camo); sc.camera = camo
 camo.data.clip_start, camo.data.clip_end = 0.5, 20000
 
-def shot(fname, yon, objs, res=(1600, 1000), ortho=False, pay=1.06, ust=(0, 0, 1)):
+# tekerleklerin degdigi duzlemde zemin: golge dusunce ucak bosta durmaz
+bpy.context.view_layer.update()
+bpy.ops.mesh.primitive_plane_add(size=1, location=(-55, 0, min((o.matrix_world @ v.co).z for o in UCAK for v in o.data.vertices)))
+ZEMIN = bpy.context.active_object
+ZEMIN.name = "zemin"; ZEMIN.scale = (1600, 1600, 1)
+ZEMIN.data.materials.append(mat("zemin", (0.42, 0.44, 0.47), 0.0, 0.9))
+ZEMIN.hide_render = True
+bpy.ops.mesh.primitive_cube_add(size=1, location=(ZEMIN.location.x, 0, ZEMIN.location.z - 2))
+KESIT = bpy.context.active_object
+KESIT.name = "zemin_kesit"; KESIT.scale = (1600, 1, 4)
+KESIT.data.materials.append(ZEMIN.data.materials[0])
+KESIT.hide_render = True
+for o in bpy.data.objects:
+    if o.type == 'LIGHT': o.data.shadow_maximum_resolution = 0.1; o.data.use_shadow_jitter = True
+
+def shot(fname, yon, objs, res=(1600, 1000), ortho=False, pay=1.06, ust=(0, 0, 1), zemin=False):
     """yon: kameranin durdugu dogrultu; objs'un tamami kadraja sigar"""
     for o in list(bpy.data.objects):
         if o.type == 'MESH': o.hide_render = o not in objs
@@ -112,19 +127,21 @@ def shot(fname, yon, objs, res=(1600, 1000), ortho=False, pay=1.06, ust=(0, 0, 1
         dist = max(max(abs((p - c).dot(r)) / th, abs((p - c).dot(u)) / tv) * pay + (p - c).dot(d) for p in pts)
     camo.location = c + d * dist
     camo.rotation_euler = Matrix((r, u, d)).transposed().to_euler()
+    (KESIT if ortho else ZEMIN).hide_render = not zemin
     sc.render.filepath = os.path.join(OUT, fname); bpy.ops.render.render(write_still=True)
+    ZEMIN.hide_render = KESIT.hide_render = True
 
-shot("render_34_on.png", (1, 0.75, 0.42), UCAK)
-shot("render_34_sag.png", (0.8, -1, 0.3), UCAK)
-shot("render_34_arka.png", (-1, 0.7, 0.5), UCAK)
-shot("render_yan.png", (0, -1, 0), UCAK, res=(1800, 800), ortho=True)
+shot("render_34_on.png", (1, 0.75, 0.42), UCAK, zemin=True)
+shot("render_34_sag.png", (0.8, -1, 0.3), UCAK, zemin=True)
+shot("render_34_arka.png", (-1, 0.7, 0.5), UCAK, zemin=True)
+shot("render_yan.png", (0, -1, 0), UCAK, res=(1800, 800), ortho=True, zemin=True)
 shot("render_on.png", (1, 0, 0), UCAK, res=(1800, 700), ortho=True)
 shot("render_ust.png", (0, 0, 1), UCAK, res=(1500, 1300), ortho=True, ust=(1, 0, 0))
 shot("render_alt.png", (0, 0, -1), UCAK, res=(1500, 1300), ortho=True, ust=(1, 0, 0))
 
 def yakin(fname, yon, merkez, gen):
     for o in list(bpy.data.objects):
-        if o.type == 'MESH': o.hide_render = o not in UCAK
+        if o.type == 'MESH': o.hide_render = o not in UCAK and o != ZEMIN
     sc.render.resolution_x, sc.render.resolution_y = 1600, 1000
     d = Vector(yon).normalized()
     r = (-d).cross(Vector((0, 0, 1))).normalized(); u = r.cross(-d)
@@ -187,6 +204,8 @@ for scr in bpy.data.screens:
             r3 = sp.region_3d
             r3.view_location = Y["merkez"]; r3.view_distance = Y["boy"] * 1.7
             r3.view_rotation = Euler((math.radians(65), 0.0, math.radians(35)), 'XYZ').to_quaternion()
+bpy.data.objects.remove(ZEMIN)
+bpy.data.objects.remove(KESIT)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, Y["ad"] + ".blend"), compress=True)
 shutil.rmtree(LAY, ignore_errors=True)
 print("BITTI")

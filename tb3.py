@@ -325,15 +325,6 @@ prop = prop - (cyl((XP - 2.1, 0, ZP), (XP - 1.8, 0, ZP), 3.5) - cyl((XP - 3, 0, 
 
 
 # ------------------------------------------------------------ inis takimlari (yan gorunusu duz levha)
-def tekerlek(s, zc, r, y, kalinlik):
-    m = levha(CrossSection.circle(r, 48).translate([X(s), zc]), y, kalinlik)
-    jant = (CrossSection.circle(r*.66, 40) - CrossSection.circle(r*.30, 32)).translate([X(s), zc])
-    mil = CrossSection.circle(.3, 16).translate([X(s), zc])
-    for yuz in (y - kalinlik/2 + .2, y + kalinlik/2 - .2):
-        m = m - levha(jant + mil, yuz, .4)
-    return m
-
-
 def cubuk(a, b, w):
     return cizgi([(X(a[0]), Z(a[1])), (X(b[0]), Z(b[1]))], w)
 
@@ -342,32 +333,42 @@ def levha(c, y, kalinlik):
     return c.extrude(kalinlik).rotate([90, 0, 0]).translate([0, y + kalinlik/2, 0])
 
 
+def takim(c, s, zc, r, y):
+    """bacak (yan gorunus) + tekerlek; jant olugu iki yuzde, bacak uzerinden de gecer"""
+    m = levha(c + CrossSection.circle(r, 48).translate([X(s), zc]), y, TK)
+    jant = (CrossSection.circle(r*.66, 40) - CrossSection.circle(r*.30, 32)).translate([X(s), zc])
+    mil = CrossSection.circle(.3, 16).translate([X(s), zc])
+    for yuz in (y - TK/2 + .2, y + TK/2 - .2):
+        m = m - levha(jant + mil, yuz, .4)
+    return m
+
+
 TK = 1.7
 RB, RA = Z(.17), Z(.22)         # burun ve ana teker yaricapi
 ZTB, ZTA = Z(YER) + RB, Z(YER) + RA
 # burun takimi: cift bacak, arkada makas, onde far
 zb_ = YER + .17
-c = (cubuk((1.10, .90), (1.14, zb_), 1.05) + cubuk((1.28, .90), (1.17, .46), .9)
+c = (cubuk((1.10, .90), (1.14, zb_), 1.5) + cubuk((1.28, .90), (1.17, .46), .9)
      + cubuk((1.14, .58), (1.30, .46), .85) + cubuk((1.30, .46), (1.15, .34), .85)
      + cubuk((1.10, .66), (1.02, .66), 1.2) + cubuk((1.11, .46), (1.19, .46), 1.3))
 c = c - CrossSection.square([60, 9]).translate([-60, Z(.832)])
-burun = levha(c, 0, TK) + tekerlek(1.14, ZTB, RB, 0, TK)
+burun = takim(c, 1.14, ZTB, RB, 0)
 
 
 def ana(k):
     y = k*YB
-    c = (cubuk((3.74, 1.09), (3.80, .55), 1.35) + cubuk((3.80, .55), (4.02, YER + .22), 1.15)
+    c = (cubuk((3.74, 1.09), (3.80, .55), 1.5) + cubuk((3.80, .55), (4.02, YER + .22), 1.5)
          + cubuk((3.42, 1.09), (3.79, .62), .95) + cubuk((3.81, .58), (4.06, .46), .85)
          + cubuk((4.06, .46), (3.96, .24), .85) + cubuk((3.62, .86), (3.92, 1.09), .85)
          + cubuk((3.74, .55), (3.87, .55), 1.5))
     c = c - CrossSection.square([60, 9]).translate([-90, ZB])
-    return levha(c, y, TK) + tekerlek(4.02, ZTA, RA, y, TK)
+    return takim(c, 4.02, ZTA, RA, y)
 
 
 # ------------------------------------------------------------ parcalar ve gecmeler
-UST, ALT, KSOL, KSAG, KUY, PER, BUR, ASOL, ASAG, PIM, TAB, AYK = (
+UST, ALT, KSOL, KSAG, KUY, PER, BUR, ASOL, ASAG, PIM, TAB = (
     "1_govde_ust", "2_govde_alt", "3_kanat_sol", "4_kanat_sag", "5_kuyruk", "6_pervane", "7_burun_takimi",
-    "8_ana_takim_sol", "9_ana_takim_sag", "10_pimler_sonda", "11_stand_tabani", "12_stand_ayagi")
+    "8_ana_takim_sol", "9_ana_takim_sag", "10_pimler_sonda", "11_stand_tabani")
 P = {UST: ust, ALT: alt, KSOL: dis, KSAG: dis_sag, KUY: kuyruk, PER: prop, BUR: burun,
      ASOL: ana(1), ASAG: ana(-1), PIM: Manifold()}
 
@@ -400,9 +401,9 @@ for k, yad, part, pimler in ((1, "sol", KSOL, ((2.8, 7.3), (8.8, 10.2))), (-1, "
         G.append(Gecme(f"kanat pimi {yad} {n + 1}", (xc, k*YK, ZS + .55), (0, k, 0), (1, 0, 0),
                        [(-w/2, -.55), (w/2, -.55), (w/2, .55), (-w/2, .55)], 4.5, [UST], [part], pah=.2))
 # burun takimi ve ana takimlar
-G.append(Gecme("burun takimi", (X(1.14), 0, Z(.842)), (0, 0, 1), (1, 0, 0), pahli(1.9, 1.3), 2.9, [BUR], [ALT], kok=.7))
+G.append(Gecme("burun takimi", (X(1.14), 0, Z(.842)), (0, 0, 1), (1, 0, 0), pahli(1.9, 1.5), 2.9, [BUR], [ALT], kok=.7))
 for k, yad, part in ((1, "sol", ASOL), (-1, "sag", ASAG)):
-    G.append(Gecme(f"ana takim {yad}", (X(3.74), k*YB, ZB), (0, 0, 1), (1, 0, 0), pahli(2.8, 1.4), 2.15, [part], [ALT, UST], kok=.8))
+    G.append(Gecme(f"ana takim {yad}", (X(3.74), k*YB, ZB), (0, 0, 1), (1, 0, 0), pahli(2.8, 1.5), 2.15, [part], [ALT, UST], kok=.8))
 
 
 # agirlik merkezi: dolu hacim uzerinden
@@ -414,14 +415,14 @@ def merkez(m):
 
 top = [merkez(m) for m in P.values() if not m.is_empty()]
 CG = sum(a for a, _ in top)/sum(b for _, b in top)
-XA = float(np.clip(CG[0], X(4.15), X(3.25)))
-H0 = 15.0 - Z(YER)              # tekerlekler tabandan 15 mm yukarida
-zkar = Z(.70)
-ayak = prism_xz([(XA - 4.0, -H0), (XA + 4.0, -H0), (XA + 2.4, zkar), (XA - 2.4, zkar)], -1.3, 1.3)
-P[AYK] = ayak
-P[TAB] = taban("BAYRAKTAR TB3", 92, 58, 8.0).translate([XA, 0, -H0])
-G.append(Gecme("stand ayagi - govde", (XA, 0, zkar), (0, 0, 1), (1, 0, 0), pahli(3.2, 2.6, .8), 3.0, [AYK], [ALT], kok=.6))
-G.append(Gecme("stand ayagi - taban", (XA, 0, -H0), (0, 0, -1), (1, 0, 0), pahli(5.5, 2.6, .8), 4.0, [AYK], [TAB], kok=.6))
+# stand: uc tekerlek tabandaki sig yuvalara oturur
+XT = float(np.clip(CG[0], X(4.15), X(3.25)))
+ZEM = 0.6                       # yuva derinligi
+ZT0 = Z(YER) + ZEM              # taban ust yuzu
+P[TAB] = taban("BAYRAKTAR TB3", 92, 58, 8.0).translate([XT, 0, ZT0])
+for s_, y_, r_ in ((1.14, 0, RB), (4.02, YB, RA), (4.02, -YB, RA)):
+    h = float(np.sqrt(r_*r_ - (r_ - ZEM)**2)) + BOSLUK
+    P[TAB] -= box([X(s_) - h, y_ - TK/2 - BOSLUK, Z(YER)], [X(s_) + h, y_ + TK/2 + BOSLUK, ZT0 + 5])
 
 # pitot sondasi: burundaki yuvaya giren ayri cubuk
 ZSN = Z(.9925)                  # burun ucunun ortasi
@@ -464,15 +465,31 @@ bant = bant ^ (box([-999, YB - 4, 0], [999, YB + 4, 40]) + box([-999, -YB - 4, 0
 on_serit = yan([(6.6, 1.345), (7.33, 2.60), (7.57, 2.60), (6.90, 1.345)])
 
 
+# bomlarda pervane uyarisi (yalniz renk), iki kirmizi bandin arasi
+def uyari(k):
+    """k=+1 sol: disaridan bakinca yazi -X yonunde akar"""
+    out = CrossSection()
+    for metin, z_ in (("D\u0130KKAT PERVANE", 1.265), ("DANGER PROPELLER", 1.155)):
+        c, en = yazi(metin, 1.0, .08)
+        o = min(1.0, 10.6/en)
+        c = c.scale([o, 1]).translate([-en*o/2, -.5])
+        out = out + (c.mirror([1, 0]) if k > 0 else c).translate([X(5.30) - .6, Z(z_)])
+    return out.extrude(5).rotate([90, 0, 0]).translate([0, k*YB + (5 if k > 0 else 0), 0])
+
+
+ikaz = uyari(1) + uyari(-1)
+
+
 def fin_boya(k):
     """k=+1 sol: disaridan bakinca yazi -X yonunde akar"""
     dil = yuz_dilim(k, yari - .35, yari + .6)
     cx, cz = X(7.65), Z(2.22)
     w, h = 4.4, 2.9
     fl = CrossSection.square([w, h]).translate([cx - w/2, cz - h/2])
-    ay = CrossSection.circle(.95, 40).translate([cx + k*.45, cz]) - CrossSection.circle(.76, 40).translate([cx + k*.20, cz])
-    yz_ = [(cx - k*.85 + .5*(1 if i % 2 == 0 else .4)*np.cos(np.radians(36*i + (0 if k > 0 else 180))),
-            cz + .5*(1 if i % 2 == 0 else .4)*np.sin(np.radians(36*i + (0 if k > 0 else 180)))) for i in range(10)]
+    # iki yanda da hilal buruna, yildiz kuyruga bakar
+    ay = CrossSection.circle(.95, 40).translate([cx + .45, cz]) - CrossSection.circle(.76, 40).translate([cx + .20, cz])
+    yz_ = [(cx - .85 + .5*(1 if i % 2 == 0 else .4)*np.cos(np.radians(36*i)),
+            cz + .5*(1 if i % 2 == 0 else .4)*np.sin(np.radians(36*i))) for i in range(10)]
     ay = ay + cs(yz_)
     pr = lambda c: c.extrude(60).rotate([90, 0, 0]).translate([0, 30, 0]) ^ dil
     no = numara(k).offset(.06, JoinType.Miter).extrude(60).rotate([90, 0, 0]).translate([0, 30, 0])
@@ -481,14 +498,13 @@ def fin_boya(k):
 
 fa, ff, fn = fin_boya(1)
 sa, sf, sn = fin_boya(-1)
-kamera_m = box([X(SK) - 4, -4, 0], [X(SK) + 4, 4, Z(.80)])
 lens = cam(RK - 1.05, RK + 1)
 lastik = lambda s, zc, r: levha(CrossSection.circle(r + .1, 48).translate([X(s), zc]) - CrossSection.circle(r*.55, 40).translate([X(s), zc]), 0, 9)
 uclar = TUM - cyl((XP - 9, 0, ZP), (XP + 1, 0, ZP), RP - 2.4, seg=64)
 uc_beyaz = uclar ^ (TUM - cyl((XP - 9, 0, ZP), (XP + 1, 0, ZP), RP - 1.4, seg=64))
 boya = {
-    UST: [(GRI, None), (SIYAH, agiz), (BEYAZ, g2), (KIRMIZI, g1 + g3 + ayna_y(g1 + g3) + bant + kap_serit), (BEYAZ, ayna_y(g2))],
-    ALT: [(GRI, None), (SIYAH, agiz + lens), (KGRI, kamera_m)],
+    UST: [(GRI, None), (SIYAH, agiz), (BEYAZ, g2), (KIRMIZI, g1 + g3 + ayna_y(g1 + g3) + bant + kap_serit + ikaz), (BEYAZ, ayna_y(g2))],
+    ALT: [(GRI, None), (SIYAH, agiz + lens)],
     KSOL: kanat_boya(),
     KSAG: [(r, None if m is None else ayna_y(m)) for r, m in kanat_boya()],
     KUY: [(GRI, None), (BEYAZ, fa + sa), (KIRMIZI, ff + sf), (KOYU, fn + sn), (KOYU, on_serit)],
@@ -497,8 +513,7 @@ boya = {
     ASOL: [(METAL, None), (SIYAH, lastik(4.02, ZTA, RA).translate([0, YB, 0]))],
     ASAG: [(METAL, None), (SIYAH, lastik(4.02, ZTA, RA).translate([0, -YB, 0]))],
     PIM: [(METAL, None)],
-    TAB: [(TABAN, None), (BEYAZ, box([XA - 60, -40, -H0 - 7.9], [XA + 60, -29.02, -H0 - .4]))],
-    AYK: [(TABAN, None)],
+    TAB: [(TABAN, None), (BEYAZ, box([XT - 60, -40, ZT0 - 7.9], [XT + 60, -29.02, ZT0 - .4]))],
 }
 # yuva icleri govde renginde kalsin
 for g_ in G:
@@ -511,21 +526,20 @@ Rx, Ry = (lambda a: rot((1, 0, 0), a)), (lambda a: rot((0, 1, 0), a))
 orient = {UST: I, ALT: Rx(180), KSOL: Rx(90), KSAG: Rx(-90), KUY: Ry(-90), PER: Ry(90), BUR: Rx(90),
           ASOL: Rx(90), ASAG: Rx(90),
           PIM: [I, Ry(90), Ry(90), Rx(90)],      # x sirasiyla: mil, arka kama, on kama, sonda
-          TAB: I, AYK: Rx(90)}
-sira = [ALT, PIM, UST, PER, KUY, KSOL, KSAG, BUR, ASOL, ASAG, AYK, TAB]
+          TAB: I}
+sira = [ALT, PIM, UST, PER, KUY, KSOL, KSAG, BUR, ASOL, ASAG, TAB]
 ix = {g.ad: i for i, g in enumerate(G)}
 kesitler = [("on kama", ix["on kama (1)"], (0, 1, 0)), ("arka kama", ix["arka kama (1)"], (0, 1, 0)),
             ("kanat pimi", ix["kanat pimi sol 1"], (1, 0, 0)), ("pervane mili", ix["pervane mili (1)"], (0, 1, 0)),
             ("burun takımı", ix["burun takimi"], (0, 1, 0)), ("ana takım", ix["ana takim sol"], (0, 1, 0)),
-            ("ayak - gövde", ix["stand ayagi - govde"], (0, 1, 0)), ("ayak - taban", ix["stand ayagi - taban"], (0, 1, 0)),
             ("sonda", ix["burun sondasi"], (0, 0, 1))]
 patlat = {UST: [0, 0, 22], ALT: [0, 0, -4], KSOL: [0, 42, 22], KSAG: [0, -42, 22], KUY: [-12, 0, 52], PER: [-18, 0, 30],
-          BUR: [6, 0, -24], ASOL: [0, 20, -20], ASAG: [0, -20, -20], PIM: [0, 0, 9], AYK: [0, 0, -34], TAB: [0, 0, -52]}
+          BUR: [6, 0, -24], ASOL: [0, 20, -20], ASAG: [0, -20, -20], PIM: [0, 0, 9], TAB: [0, 0, -44]}
 
 if __name__ == "__main__":
     kok = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__)))
-    print(f"agirlik merkezi s={-CG[0]/S:.2f} m, ayak s={-XA/S:.2f} m (burun tekeri 1.14, ana teker 4.02)")
+    print(f"agirlik merkezi s={-CG[0]/S:.2f} m (burun tekeri 1.14, ana teker 4.02)")
     aktar(kok, dict(model="tb3", parts=P, orient=orient, boyalar=boya, renkler=renkler, gecmeler=G, sira=sira,
                     ters=[], kesitler=kesitler, patlat=patlat,
-                    gorunum=dict(ad="tb3", merkez=[-58.0, 0.0, 12.0], boy=190.0, egim=0, h0=H0,
-                                 stand=[TAB, AYK], dosya="0_tb3_tamami")))
+                    gorunum=dict(ad="tb3", merkez=[-58.0, 0.0, 12.0], boy=190.0, egim=0,
+                                 stand=[TAB], dosya="0_tb3_tamami")))

@@ -2,7 +2,7 @@
 
 Baykar Bayraktar TB3 insansız hava aracının 1:72 ölçekli durağan sergi maketi. Resmî ürün değildir, hobi amaçlı çizilmiştir. Yalnız dış görünüşü gösterir. Henüz basılıp denenmedi.
 
-Kanatlar açık, askılar boştur.
+Kanatlar açık, askılar boştur. Maket standda üç tekerleğinin üstünde durur.
 
 ![genel](render_34_on.png)
 ![stand](render_stand.png)
@@ -26,11 +26,12 @@ Baskıda çıkanlar (STL):
 Yalnız renkli dosyalarda (OBJ/GLB):
 
 - Bayrak, PT-4 numarasının rengi, kokartlar, kirişlerdeki kırmızı bantlar, kaporta birleşimindeki kırmızı şerit
-- Kanat ve kuyruk hücum kenarlarındaki koyu şerit, pala ucu beyazı, lastikler, kamera camı
+- Kirişlerin dış yüzünde iki bant arasında "DİKKAT PERVANE / DANGER PROPELLER" yazısı (harf 1 mm, baskıda çıkmayacak kadar küçük)
+- Kanat ve kuyruk hücum kenarlarındaki koyu şerit, pala ucu beyazı, lastikler, koyu kamera camı (kamera topunun kendisi gövde grisi)
 
 ## Ölçü
 
-Açıklık yaklaşık 195 mm (gerçeği 14 m), burundan kiriş ucuna yaklaşık 117 mm (gerçeği 8,35 m, burun sondası hariç). Stand tabanı 92 x 58 mm; tekerlekler tabandan 15 mm yukarıda durur.
+Açıklık yaklaşık 195 mm (gerçeği 14 m), burundan kiriş ucuna yaklaşık 117 mm (gerçeği 8,35 m, burun sondası hariç). Stand tabanı 92 x 58 x 8 mm. Tekerlekler tabandaki 0,6 mm derinliğinde üç yuvaya oturur; kamera topu tabandan 6,6 mm yukarıda kalır.
 
 ## Parçalar
 
@@ -44,14 +45,14 @@ Açıklık yaklaşık 195 mm (gerçeği 14 m), burundan kiriş ucuna yaklaşık 
 | 7_burun_takimi | burun iniş takımı | yan yüz |
 | 8_ana_takim_sol, 9_ana_takim_sag | ana iniş takımları (ikisi aynıdır) | yan yüz |
 | 10_pimler_sonda | 2 gövde kaması, pervane mili, burun sondası (tek dosyada dört cisim) | yan yüz |
-| 11_stand_tabani | taban | alt yüz |
-| 12_stand_ayagi | ayak | yan yüz |
+| 11_stand_tabani | taban, üç tekerlek yuvası | alt yüz |
 
 Parçalar STL içinde baskı yönünde durur, döndürmeyin.
 
 ## Baskı
 
 - FDM, 0,4 mm nozül, 0,12 mm katman, 3 duvar, %15 dolgu, destek yok.
+- 1_govde_ust ve 2_govde_alt parçalarını %100 dolguyla basın. Az dolguyla basılırsa ağırlık merkezi ana tekerleklerin üstüne kayar ve maket kuyruğuna oturur.
 - Kanatlar dik basılır (80 mm yüksek, ince). En az 5 mm kenar eteği (brim) kullanın ve dış duvarı yavaş basın (20-30 mm/s).
 - Pervane, iniş takımları ve küçük pimlerde de brim kullanın.
 - Kuyruk firar kenarı üstünde basılır, böylece çatalların katmanları bacak boyunca uzanır ve kolay kırılmaz.
@@ -74,10 +75,10 @@ Bütün geçmeler her yanda 0,13 mm boşlukla çizildi. Sıkı gelirse pimi hafi
 3. Pervane milini motorun arkasına takın, pervaneyi mile geçirin.
 4. Kuyruğu kirişlerin üstünden dikey indirin, siyah kenarlar öne bakar.
 5. Kanatları katlanma yüzündeki pimlere yandan itin.
-6. Burun takımını gövde altına, ana takımları kanat köklerinin altına takın.
-7. Ayağı tabana oturtun, uçağı ayağın üstüne indirin.
+6. Burun takımını gövde altına, ana takımları kanat köklerinin altına takıp yapıştırın.
+7. Uçağı tabana indirin, üç tekerlek yuvalarına otursun. Yerinden oynamasın isterseniz tekerleklere birer damla yapıştırıcı koyun.
 
-Ayak, hesaplanan ağırlık merkezinin altındadır (burun ucundan yaklaşık 3,67 m, ölçekte 51 mm). Uçak standsız, tekerlekleri üstünde de durur.
+Uçağın ağırlığını üç takım bacağı taşır. Ana dikmelerin en ince yeri 1,5 mm, payanda ve makasların 0,85 mm, takım pimleri 1,5 mm kalınlığındadır; sökerken payandalara dikkat edin. İki gövde parçası dolu basıldığında ağırlık merkezi ana tekerleklerin yaklaşık 5 mm önündedir (burun tekerine yükün %12'si biner, maket yaklaşık 15 derece arkaya yatırılmadan devrilmez; bu hesaptır, basılıp denenmedi).
 
 ![parçalar](render_parcalar.png)
 ![geçmeler](render_montaj.png)
@@ -90,7 +91,7 @@ Ayak, hesaplanan ağırlık merkezinin altındadır (burun ucundan yaklaşık 3,
 - Askıların sayısı ve yeri (her kanatta 3) doğrulanamadı.
 - Antenlerin, panel kapaklarının, menteşe kaportalarının ve hava ağızlarının yerleri yaklaşıktır.
 - Kuyruk numarası TCG Anadolu fotoğraflarındaki PT-4 uçağından alındı. O karede PT-4 üzerinde kiriş altında bir bölme ve kanat altında yük var; ikisi de konmadı. Envanterdeki seri uçakların numarası ve işaretleri bulunamadı; PT ile seri uçak arasındaki dış fark doğrulanamadı.
-- Kirişlerdeki yazılar ve firma işaretleri konmadı.
+- Kirişlerdeki firma işaretleri ve diğer yazılar konmadı.
 
 ## Kaynaklar
 
