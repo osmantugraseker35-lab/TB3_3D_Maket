@@ -302,11 +302,15 @@ for k in (1, -1):
                                ball((X(8.05), k*(y_ - .45), Z(z_)), .45), box([X(8.1), k*y_ - .2, Z(z_) - .2], [X(7.6), k*y_ + .2, Z(z_) + .2]))
     # kirisin icinden gecen dil: alta cikan ucu karin yuzgeci olur
     TB = [(7.50, 1.26), (7.50, 1.08), (7.64, .98), (TE, .98), (TE, 1.41), (7.62, 1.41)]
-    # dilin on iki kosesi pahli: kuyruk on-arka ters oturmaz
+    # dilin kiris ortasindan asagisi on koselerden pahli: kuyruk on-arka ters ya da alttan bas asagi oturmaz
     plan = cs([(X(TE), -.6), (X(7.50) - 1.2, -.6), (X(7.50), -.15), (X(7.50), .15), (X(7.50) - 1.2, .6), (X(TE), .6)])
     plan = plan.translate([0, k*YB])
-    kuyruk = kuyruk + (yan(TB, k*YB - .6, k*YB + .6) ^ plan.extrude(99))
-    ust = ust - plan.offset(BOSLUK, JoinType.Miter, 3.0).extrude(ZT + .1)
+    duz = cs([(X(TE), -.6), (X(7.50), -.6), (X(7.50), .6), (X(TE), .6)]).translate([0, k*YB])
+    ZK = Z(1.24)
+    dil = plan.extrude(ZK + BOSLUK) + duz.extrude(99).translate([0, 0, ZK + BOSLUK])
+    kuyruk = kuyruk + (yan(TB, k*YB - .6, k*YB + .6) ^ dil)
+    ust = ust - plan.offset(BOSLUK, JoinType.Miter, 3.0).extrude(ZK)
+    ust = ust - duz.offset(BOSLUK, JoinType.Miter, 3.0).extrude(ZT + .1 - ZK).translate([0, 0, ZK])
 kuyruk = kuyruk ^ box([X(TE), -99, 0], [999, 99, 99])
 kuyruk = kuyruk + box([X(TE), -.48, ZA - .3], [X(TE) + 2.0, .48, ZA + 1.3])     # tepe anteni
 
