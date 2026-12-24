@@ -71,7 +71,7 @@ Bütün geçmeler her yanda 0,13 mm boşlukla çizildi. Sıkı gelirse pimi hafi
 ## Montaj
 
 1. Gövde altının üst yüzündeki yuvalara iki kamayı takın, gövde üstünü kapatıp yapıştırın.
-2. Burun sondasını burun ucuna takın; yuvaya ters de girer, kanatlı çıkıntısı üste gelecek şekilde yapıştırın.
+2. Burun sondasını burun ucuna takın; yuvaya yalnız kanatlı çıkıntısı üstteyken girer, yapıştırın.
 3. Pervane milini motorun arkasına takın, pervaneyi mile geçirin.
 4. Kuyruğu kirişlerin üstünden dikey indirin, siyah kenarlar öne bakar.
 5. Kanatları katlanma yüzündeki pimlere yandan itip yapıştırın; yuvarlak hücum kenarı öne bakar.

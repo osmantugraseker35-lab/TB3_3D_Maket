@@ -302,8 +302,11 @@ for k in (1, -1):
                                ball((X(8.05), k*(y_ - .45), Z(z_)), .45), box([X(8.1), k*y_ - .2, Z(z_) - .2], [X(7.6), k*y_ + .2, Z(z_) + .2]))
     # kirisin icinden gecen dil: alta cikan ucu karin yuzgeci olur
     TB = [(7.50, 1.26), (7.50, 1.08), (7.64, .98), (TE, .98), (TE, 1.41), (7.62, 1.41)]
-    kuyruk = kuyruk + yan(TB, k*YB - .6, k*YB + .6)
-    ust = ust - box([X(TE) - BOSLUK, k*YB - .6 - BOSLUK, 0], [X(7.50) + BOSLUK, k*YB + .6 + BOSLUK, ZT + .1])
+    # dilin on iki kosesi pahli: kuyruk on-arka ters oturmaz
+    plan = cs([(X(TE), -.6), (X(7.50) - 1.2, -.6), (X(7.50), -.15), (X(7.50), .15), (X(7.50) - 1.2, .6), (X(TE), .6)])
+    plan = plan.translate([0, k*YB])
+    kuyruk = kuyruk + (yan(TB, k*YB - .6, k*YB + .6) ^ plan.extrude(99))
+    ust = ust - plan.offset(BOSLUK, JoinType.Miter, 3.0).extrude(ZT + .1)
 kuyruk = kuyruk ^ box([X(TE), -99, 0], [999, 99, 99])
 kuyruk = kuyruk + box([X(TE), -.48, ZA - .3], [X(TE) + 2.0, .48, ZA + 1.3])     # tepe anteni
 
@@ -394,13 +397,14 @@ serbest_pim("on kama", (X(1.65), 0, ZS), (0, 0, 1), (1, 0, 0), pahli(2.0, 2.0, .
 serbest_pim("arka kama", (X(2.95), 0, ZS), (0, 0, 1), (1, 0, 0), pahli(3.4, 2.0, .7), 2.0, UST, ALT)
 serbest_pim("pervane mili", (XP, 0, ZP), (1, 0, 0), (0, 1, 0), pahli(1.7, 1.7, .6), 2.6, UST, PER)
 # kanat pimleri: ayrim yuzeyine oturur. Solda genis pim onde dar arkada, sagda
-# iki esit pim: kanat bas asagi da on-arka ters de karsi tarafa girmez. 1,25 mm kalinlik 0,6 cidara sigiyor.
+# iki esit, birer kosesi kirik pim: kanat karsi tarafa girmez, sag kanat bas asagi da oturmaz.
+# 1,25 mm kalinlik 0,6 cidara sigiyor.
 for k, yad, part, pimler in ((1, "sol", KSOL, ((2.6, 6.2), (7.6, 9.8))), (-1, "sag", KSAG, ((2.6, 5.5), (6.9, 9.8)))):
     for n, (a0, a1) in enumerate(pimler):
         xc = X(3.35) - (a0 + a1)/2
         w = a1 - a0
         G.append(Gecme(f"kanat pimi {yad} {n + 1}", (xc, k*YK, ZS + .625), (0, k, 0), (1, 0, 0),
-                       [(-w/2, -.625), (w/2, -.625), (w/2, .625), (-w/2, .625)], 4.5, [UST], [part], pah=.2))
+                       dikdortgen(w, 1.25, 0 if k > 0 else .9), 4.5, [UST], [part], pah=.2))
 # burun takimi ve ana takimlar
 G.append(Gecme("burun takimi", (X(1.14), 0, Z(.842)), (0, 0, 1), (1, 0, 0), pahli(1.9, 1.5, 1.4), 2.9, [BUR], [ALT], kok=.7))
 for k, yad, part in ((1, "sol", ASOL), (-1, "sag", ASAG)):
@@ -427,9 +431,9 @@ for s_, y_, r_ in ((1.14, 0, RB), (4.02, YB, RA), (4.02, -YB, RA)):
 
 # pitot sondasi: burundaki yuvaya giren ayri cubuk
 ZSN = Z(.9925)                  # burun ucunun ortasi
-# pim 1,1 x 1,1: cubugun kokunu tam kapliyor, alt yuzleri ayni (desteksiz).
+# pim 1,1 en x 1,5 boy, ust kosesi kirik: cubuk yalniz kanadi ustteyken girer; alt yuzler ayni (desteksiz).
 # agiz pahsiz, burun ucunda dudak 0,5 kaliyor
-SONDA = [(v + .07, -w) for v, w in pahli(1.1, 1.1, .21)][::-1]
+SONDA = [(v + .27, -w) for v, w in pahli(1.5, 1.1, 1.0)][::-1]
 g = Gecme("burun sondasi", (0, 0, ZSN), (-1, 0, 0), (0, 1, 0), SONDA, 3.0, [PIM], [ALT], kok=0.0, uc=.3, pah=0.0)
 G.append(g)
 P[PIM] = P[PIM] + prism_xz([(0, ZSN - .48), (8.0, ZSN - .48), (8.0, ZSN + .48), (0, ZSN + .48)], -.48, .48)
