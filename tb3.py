@@ -486,7 +486,8 @@ def uyari(k):
         o = min(1.0, 10.6/en)
         c = c.scale([o, 1]).translate([-en*o/2, -.5])
         out = out + (c.mirror([1, 0]) if k > 0 else c).translate([X(5.30) - .6, Z(z_)])
-    return out.extrude(5).rotate([90, 0, 0]).translate([0, k*YB + (5 if k > 0 else 0), 0])
+    d = Z(.135)*.82     # yalniz dis yan yuz: kirisin alti ve ustu boyanmasin
+    return out.extrude(5 - d).rotate([90, 0, 0]).translate([0, k*(YB + d) + (5 - d if k > 0 else 0), 0])
 
 
 ikaz = uyari(1) + uyari(-1)
