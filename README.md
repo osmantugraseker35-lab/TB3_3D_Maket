@@ -1,5 +1,7 @@
 # Bayraktar TB3 3D baskı maketi
 
+> **Baskı öncesi** · [Güncel parça ayarları ve 3MF dosyaları](BASKI.md). Aşağıdaki yön, destek veya kenarlık önerileri farklıysa güncel tabloyu kullanın.
+
 Baykar Bayraktar TB3 insansız hava aracının 1:72 ölçekli durağan sergi maketi. Resmî ürün değildir, hobi amaçlı çizilmiştir. Yalnız dış görünüşü gösterir. Henüz basılıp denenmedi.
 
 Kanatlar açık, askılar boştur. Maket standda üç tekerleğinin üstünde durur.
