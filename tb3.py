@@ -177,6 +177,8 @@ for k in (1, -1):
 # ---------------- alt / ust ayrimi
 ust = govde_tam ^ box([-999, -999, ZS], [999, 999, 999])
 alt = govde_tam ^ box([-999, -999, -999], [999, 999, ZS])
+# kanat kokunde ayrim yuzeyi ustunde kalan kama ucu en az 0.46
+ust = ust + KOK.slice(ZS + .01).extrude(.46).translate([0, 0, ZS])
 ust = ust + anten(1.75, 1.66, 2.0, 2.2) + anten(2.90, 1.69, 1.7, 2.0) + anten(3.35, 1.68, 1.4, 1.6)
 alt = alt + anten(1.70, .84, 1.8, 2.0, True)
 # burun alti iki kucuk algilayici
@@ -410,9 +412,9 @@ for k, yad, part, pimler in ((1, "sol", KSOL, ((2.6, 6.2), (7.6, 9.8))), (-1, "s
         G.append(Gecme(f"kanat pimi {yad} {n + 1}", (xc, k*YK, ZS + .625), (0, k, 0), (1, 0, 0),
                        dikdortgen(w, 1.25, 0 if k > 0 else .9), 4.5, [UST], [part], pah=.2))
 # burun takimi ve ana takimlar
-G.append(Gecme("burun takimi", (X(1.14), 0, Z(.842)), (0, 0, 1), (1, 0, 0), pahli(1.9, 1.5, 1.4), 2.9, [BUR], [ALT], kok=.7))
+G.append(Gecme("burun takimi", (X(1.14), -.1, Z(.842)), (0, 0, 1), (1, 0, 0), pahli(1.9, 1.5, 1.4), 2.9, [BUR], [ALT], kok=.7))
 for k, yad, part in ((1, "sol", ASOL), (-1, "sag", ASAG)):
-    G.append(Gecme(f"ana takim {yad}", (X(3.74), k*YB, ZB), (0, 0, 1), (1, 0, 0), pahli(2.8, 1.5, 1.4), 2.15, [part], [ALT, UST], kok=.8))
+    G.append(Gecme(f"ana takim {yad}", (X(3.74), k*YB - .1, ZB), (0, 0, 1), (1, 0, 0), pahli(2.8, 1.5, 1.4), 2.15, [part], [ALT, UST], kok=.8))
 
 
 # agirlik merkezi: dolu hacim uzerinden
