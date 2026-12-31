@@ -60,7 +60,7 @@ Parts are already in print orientation inside the STL files; do not rotate them.
 
 ## Printing
 
-- FDM, 0.4 mm nozzle, 0.12 mm layers, 3 walls, 15% infill, no supports.
+- FDM, 0.4 mm nozzle, 0.12 mm layers, 3 walls, 15% infill (100% on `1_govde_ust` and `2_govde_alt`), supports on only for `3_kanat_sol`, `4_kanat_sag`, `7_burun_takimi`, `8_ana_takim_sol`, `9_ana_takim_sag`, off for all other parts ([BASKI.md](BASKI.md)).
 - Print 1_govde_ust and 2_govde_alt at 100% infill. With low infill the centre of gravity moves over the main wheels and the model sits on its tail.
 - The wings print upright (80 mm tall, thin). Use at least a 5 mm brim and print the outer wall slowly (20-30 mm/s).
 - Use a brim on the propeller, landing gear and small pins too.
@@ -175,7 +175,7 @@ Parçalar STL içinde baskı yönünde durur, döndürmeyin.
 
 ## Baskı
 
-- FDM, 0,4 mm nozül, 0,12 mm katman, 3 duvar, %15 dolgu, destek yok.
+- FDM, 0,4 mm nozül, 0,12 mm katman, 3 duvar, %15 dolgu (`1_govde_ust` ve `2_govde_alt` %100), destek yalnız `3_kanat_sol`, `4_kanat_sag`, `7_burun_takimi`, `8_ana_takim_sol`, `9_ana_takim_sag` için açık, diğer parçalarda kapalı ([BASKI.md](BASKI.md)).
 - 1_govde_ust ve 2_govde_alt parçalarını %100 dolguyla basın. Az dolguyla basılırsa ağırlık merkezi ana tekerleklerin üstüne kayar ve maket kuyruğuna oturur.
 - Kanatlar dik basılır (80 mm yüksek, ince). En az 5 mm kenar eteği (brim) kullanın ve dış duvarı yavaş basın (20-30 mm/s).
 - Pervane, iniş takımları ve küçük pimlerde de brim kullanın.
